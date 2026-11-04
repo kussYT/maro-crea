@@ -1,0 +1,688 @@
+[
+  {
+    "name": "accueil",
+    "path": "/",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\accueil-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2892,
+    "images": 12,
+    "loaded": 12,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des images qui vivent avec vous."
+    ],
+    "h2": [
+      "Vos plus beaux moments de vie",
+      "Valorisez votre image de marque",
+      "Des histoires en images",
+      "“Les retours autorisés s’afficheront ici.”",
+      "Parlons de votre projet"
+    ],
+    "title": "Accueil",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2892
+  },
+  {
+    "name": "accueil",
+    "path": "/",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\accueil-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 4614,
+    "images": 12,
+    "loaded": 10,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des images qui vivent avec vous."
+    ],
+    "h2": [
+      "Vos plus beaux moments de vie",
+      "Valorisez votre image de marque",
+      "Des histoires en images",
+      "“Les retours autorisés s’afficheront ici.”",
+      "Parlons de votre projet"
+    ],
+    "title": "Accueil",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 4614
+  },
+  {
+    "name": "particuliers",
+    "path": "/particuliers",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\particuliers-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 5297,
+    "images": 10,
+    "loaded": 7,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Les instants qui comptent méritent de rester."
+    ],
+    "h2": [
+      "Des souvenirs qui vous ressemblent.",
+      "À chaque histoire, ses images.",
+      "Une expérience simple, du premier échange aux souvenirs.",
+      "Quelques instants, en images.",
+      "Et si on racontait votre histoire ?"
+    ],
+    "title": "Particuliers · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 5297
+  },
+  {
+    "name": "particuliers",
+    "path": "/particuliers",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\particuliers-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 6341,
+    "images": 10,
+    "loaded": 7,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Les instants qui comptent méritent de rester."
+    ],
+    "h2": [
+      "Des souvenirs qui vous ressemblent.",
+      "À chaque histoire, ses images.",
+      "Une expérience simple, du premier échange aux souvenirs.",
+      "Quelques instants, en images.",
+      "Et si on racontait votre histoire ?"
+    ],
+    "title": "Particuliers · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 6341
+  },
+  {
+    "name": "professionnels",
+    "path": "/professionnels",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\professionnels-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 3388,
+    "images": 11,
+    "loaded": 11,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des images qui valorisent votre activité."
+    ],
+    "h2": [
+      "Des contenus sur mesure pour votre activité.",
+      "Un regard créatif et engagé.",
+      "Un accompagnement simple et efficace.",
+      "Des collaborations en images.",
+      "Et si on imaginait votre prochain projet ?"
+    ],
+    "title": "Professionnels · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 3388
+  },
+  {
+    "name": "professionnels",
+    "path": "/professionnels",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\professionnels-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 5881,
+    "images": 11,
+    "loaded": 8,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des images qui valorisent votre activité."
+    ],
+    "h2": [
+      "Des contenus sur mesure pour votre activité.",
+      "Un regard créatif et engagé.",
+      "Un accompagnement simple et efficace.",
+      "Des collaborations en images.",
+      "Et si on imaginait votre prochain projet ?"
+    ],
+    "title": "Professionnels · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 5881
+  },
+  {
+    "name": "realisations",
+    "path": "/realisations",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2186,
+    "images": 8,
+    "loaded": 8,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2186
+  },
+  {
+    "name": "realisations",
+    "path": "/realisations",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 3389,
+    "images": 8,
+    "loaded": 8,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 3389
+  },
+  {
+    "name": "realisations-particuliers",
+    "path": "/realisations?categorie=particuliers",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-particuliers-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 1850,
+    "images": 5,
+    "loaded": 5,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 1850
+  },
+  {
+    "name": "realisations-particuliers",
+    "path": "/realisations?categorie=particuliers",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-particuliers-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 2414,
+    "images": 5,
+    "loaded": 5,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2414
+  },
+  {
+    "name": "realisations-anciens",
+    "path": "/realisations?tri=anciens",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-anciens-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2186,
+    "images": 8,
+    "loaded": 8,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2186
+  },
+  {
+    "name": "realisations-anciens",
+    "path": "/realisations?tri=anciens",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisations-anciens-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 3389,
+    "images": 8,
+    "loaded": 8,
+    "broken": [],
+    "alts": [
+      "",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Des histoires racontées en images."
+    ],
+    "h2": [
+      "Portfolio",
+      "Un projet en tête ?"
+    ],
+    "title": "Réalisations · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 3389
+  },
+  {
+    "name": "a-propos",
+    "path": "/a-propos",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\a-propos-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 3535,
+    "images": 9,
+    "loaded": 9,
+    "broken": [],
+    "alts": [
+      "",
+      "Nature morte près d’une fenêtre",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Derrière Maro Créa, il y a Romane."
+    ],
+    "h2": [
+      "Une photographie au plus proche du réel.",
+      "Deux univers, une même approche.",
+      "Découvrez mon travail en images.",
+      "Et si on discutait de votre projet ?"
+    ],
+    "title": "À propos · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 3535
+  },
+  {
+    "name": "a-propos",
+    "path": "/a-propos",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\a-propos-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 4411,
+    "images": 9,
+    "loaded": 6,
+    "broken": [],
+    "alts": [
+      "",
+      "Nature morte près d’une fenêtre",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      "Photographie",
+      ""
+    ],
+    "h1": [
+      "Derrière Maro Créa, il y a Romane."
+    ],
+    "h2": [
+      "Une photographie au plus proche du réel.",
+      "Deux univers, une même approche.",
+      "Découvrez mon travail en images.",
+      "Et si on discutait de votre projet ?"
+    ],
+    "title": "À propos · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 4411
+  },
+  {
+    "name": "contact",
+    "path": "/contact",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 1936,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 1936
+  },
+  {
+    "name": "contact",
+    "path": "/contact",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 2235,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2235
+  },
+  {
+    "name": "contact-mariage",
+    "path": "/contact?profil=particulier&seance=mariage",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-mariage-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 1936,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 1936
+  },
+  {
+    "name": "contact-mariage",
+    "path": "/contact?profil=particulier&seance=mariage",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-mariage-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 2235,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2235
+  },
+  {
+    "name": "contact-video",
+    "path": "/contact?profil=professionnel&prestation=video",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-video-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 1936,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 1936
+  },
+  {
+    "name": "contact-video",
+    "path": "/contact?profil=professionnel&prestation=video",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\contact-video-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 2235,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Parlons de votre projet."
+    ],
+    "h2": [
+      "Discutons ensemble de votre projet.",
+      "Prêt à donner vie à votre projet ?"
+    ],
+    "title": "Contact · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 2235
+  },
+  {
+    "name": "realisation-absente",
+    "path": "/realisations/seance-inexistante",
+    "width": 1440,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisation-absente-1440.png",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 900,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Page introuvable"
+    ],
+    "h2": [],
+    "title": "Réalisation · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 900
+  },
+  {
+    "name": "realisation-absente",
+    "path": "/realisations/seance-inexistante",
+    "width": 390,
+    "file": "C:\\Users\\Marius\\StudioProjects\\Maro Crea\\audit\\captures\\realisation-absente-390.png",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 900,
+    "images": 2,
+    "loaded": 2,
+    "broken": [],
+    "alts": [
+      "",
+      ""
+    ],
+    "h1": [
+      "Page introuvable"
+    ],
+    "h2": [],
+    "title": "Réalisation · Maro Créa",
+    "robots": "noindex, nofollow",
+    "capturedHeight": 900
+  }
+]
