@@ -1,0 +1,644 @@
+.life {
+  --olive: #5d6a54;
+  --paper: #f7f4ec;
+  background: var(--ivory);
+  color: var(--ink);
+  overflow-x: clip;
+  padding-top: 6.5rem;
+}
+
+.life h1,
+.life h2,
+.life h3,
+.life p {
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.life h1,
+.life h2,
+.life h3 {
+  text-wrap: balance;
+}
+
+.life-kicker {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.life-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+  gap: clamp(1.5rem, 3vw, 3.25rem);
+  align-items: stretch;
+  width: min(90rem, calc(100% - 2 * var(--page-pad)));
+  margin: 0 auto;
+  padding: 0.4rem 0 4.5rem;
+  min-height: calc(100svh - 7.2rem);
+}
+
+.life-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 1.5rem 0 1rem;
+}
+
+.life-hero h1 {
+  margin: 0.45rem 0 0;
+  max-width: 11em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 5.5vw, 6.15rem);
+  line-height: 0.92;
+  letter-spacing: -0.034em;
+}
+
+.life-hero h1 span {
+  display: block;
+  margin-top: 0.12em;
+  color: var(--olive);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.life-lead {
+  max-width: 34rem;
+  margin: 1.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+
+.life-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.7rem;
+}
+
+.life-button,
+.life-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.9rem;
+  text-decoration: none;
+}
+
+.life-button {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.life-button.is-light {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.life-quiet {
+  color: inherit;
+  font-size: 0.98rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+}
+
+.life-hero-visual {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.life-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #e6e1d4;
+}
+
+.life-photo .reveal {
+  display: block;
+  height: 100%;
+}
+
+.life-photo .reveal img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+.life-hero-photo {
+  flex: 1;
+  min-height: 32rem;
+}
+
+.life-hero-visual figcaption {
+  margin: 0.8rem 0 0;
+  color: rgba(22, 37, 30, 0.62);
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+}
+
+.life-aside {
+  display: block;
+  margin: 0.35rem 0 1.1rem;
+  color: rgba(22, 37, 30, 0.52);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.life-hero-visual .life-aside {
+  margin: 0.28rem 0 0;
+}
+
+.life-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  color: rgba(22, 37, 30, 0.55);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.life-approach,
+.life-offers,
+.life-glance,
+.life-published,
+.life-note,
+.life-notes {
+  width: min(76rem, calc(100% - 2 * var(--page-pad)));
+  margin-inline: auto;
+}
+
+.life-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+  padding: 1rem 0 4.75rem;
+}
+
+.life-approach h2,
+.life-offers h2,
+.life-glance h2,
+.life-published h2,
+.life-note h2,
+.life-notes h2,
+.life-steps h2,
+.life-close h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.life-approach h2 {
+  max-width: 11em;
+  font-size: clamp(2.7rem, 4vw, 4.15rem);
+  line-height: 0.98;
+}
+
+.life-approach-copy p,
+.life-offers-head > p,
+.life-glance-head > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.life-filet {
+  display: block;
+  width: 2.6rem;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: rgba(22, 37, 30, 0.45);
+}
+
+.life-offers {
+  padding-bottom: 5rem;
+  scroll-margin-top: 6.2rem;
+}
+
+.life-offers-head,
+.life-glance-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.75fr);
+  gap: 1.25rem 3rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.life-offers h2,
+.life-glance h2 {
+  max-width: 12em;
+  font-size: clamp(2.8rem, 4.4vw, 4.6rem);
+  line-height: 0.96;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.life-grid > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.life-grid > li > .life-card {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+.life-follow {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.life-follow:hover {
+  text-decoration: underline;
+}
+
+.life-follow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.life-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgba(22, 37, 30, 0.08);
+  border-radius: 1.05rem;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+}
+
+.life-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.life-card-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 1.05rem 1.05rem 0 0;
+}
+
+.life-card-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.life-index {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.life-card h3,
+.life-steps h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.life-card h3 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.85rem, 2.2vw, 2.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.life-card p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.life-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.life-more span,
+.life-button span,
+.life-quiet span {
+  display: inline-block;
+}
+
+.life-card:hover .life-photo .reveal img,
+.life-card:focus-visible .life-photo .reveal img {
+  transform: scale(1.035);
+}
+
+.life-card:hover .life-more span,
+.life-card:focus-visible .life-more span {
+  transform: translateX(0.22rem);
+}
+
+.life-published,
+.life-note,
+.life-notes {
+  padding-bottom: 4rem;
+}
+
+.life-steps {
+  background: #16251e;
+  color: #f4f2e9;
+}
+
+.life-band {
+  width: min(76rem, calc(100% - 2 * var(--page-pad)));
+  margin-inline: auto;
+  padding: 5rem 0;
+}
+
+.life-steps .life-kicker {
+  color: rgba(244, 242, 233, 0.72);
+}
+
+.life-steps h2 {
+  max-width: 16ch;
+  font-size: clamp(2.7rem, 4.2vw, 4.35rem);
+  line-height: 0.98;
+}
+
+.life-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 3.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.life-steps li {
+  min-width: 0;
+  padding-right: clamp(1rem, 2vw, 2.2rem);
+}
+
+.life-steps li + li {
+  padding-left: clamp(1.15rem, 2vw, 2.2rem);
+  border-left: 1px solid rgba(244, 242, 233, 0.18);
+}
+
+.life-num {
+  display: block;
+  margin-bottom: 0.85rem;
+  color: rgba(244, 242, 233, 0.34);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5vw, 5.4rem);
+  line-height: 0.8;
+}
+
+.life-steps h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.life-steps p {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  color: rgba(244, 242, 233, 0.78);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.life-glance {
+  padding: 5rem 0 4.5rem;
+}
+
+.life-mosaic {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.life-mosaic.is-3 {
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: minmax(14rem, 1fr) minmax(14rem, 1fr);
+  min-height: 40rem;
+}
+
+.life-mosaic.is-3 .is-tall {
+  grid-row: 1 / span 2;
+}
+
+.life-mosaic.is-2 {
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 28rem;
+}
+
+.life-mosaic.is-1 {
+  grid-template-columns: minmax(0, 36rem);
+  min-height: 28rem;
+}
+
+.life-mosaic .life-photo {
+  height: 100%;
+  min-height: 14rem;
+}
+
+.life-glance .life-quiet {
+  font-size: 1.05rem;
+}
+
+.life-close {
+  background: #101c16;
+  color: #f4f2e9;
+}
+
+.life-close .life-band {
+  padding: 6.2rem 0 6.4rem;
+}
+
+.life-band.is-center {
+  max-width: 44rem;
+  text-align: center;
+}
+
+.life-close h2 {
+  font-size: clamp(2.8rem, 4.6vw, 4.7rem);
+  line-height: 0.98;
+}
+
+.life-close p {
+  max-width: 32rem;
+  margin: 1.1rem auto 0;
+  color: rgba(244, 242, 233, 0.78);
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+
+.life-close .life-button {
+  margin-top: 1.7rem;
+}
+
+@media (max-width: 900px) {
+  .life {
+    padding-top: 5.6rem;
+  }
+
+  .life-hero,
+  .life-approach,
+  .life-offers-head,
+  .life-glance-head,
+  .life-grid,
+  .life-steps ol,
+  .life-mosaic.is-3,
+  .life-mosaic.is-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .life-hero {
+    min-height: 0;
+    padding-bottom: 3.2rem;
+  }
+
+  .life-hero-copy {
+    padding-top: 0.2rem;
+  }
+
+  .life-hero h1 {
+    max-width: 10.5em;
+    font-size: clamp(2.85rem, 12vw, 4rem);
+  }
+
+  .life-hero-photo {
+    min-height: 24rem;
+    aspect-ratio: 4 / 5;
+    flex: none;
+  }
+
+  .life-approach,
+  .life-offers-head,
+  .life-glance-head {
+    gap: 1rem;
+  }
+
+  .life-approach {
+    padding-bottom: 3.4rem;
+  }
+
+  .life-card-photo {
+    aspect-ratio: 5 / 4;
+  }
+
+  .life-steps ol {
+    margin-top: 2.2rem;
+  }
+
+  .life-steps li + li {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(244, 242, 233, 0.18);
+  }
+
+  .life-mosaic.is-3,
+  .life-mosaic.is-2,
+  .life-mosaic.is-1 {
+    min-height: 0;
+    grid-template-rows: none;
+  }
+
+  .life-mosaic.is-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .life-mosaic.is-3 .is-tall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .life-mosaic.is-3 .life-photo:not(.is-tall),
+  .life-mosaic.is-2 .life-photo,
+  .life-mosaic.is-1 .life-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .life-band,
+  .life-close .life-band {
+    padding: 3.6rem 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .life-hero h1 {
+    font-size: clamp(2.55rem, 11.4vw, 3.1rem);
+  }
+
+  .life-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .life-hero-photo {
+    min-height: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-photo .reveal img,
+  .life-more span,
+  .life-button span,
+  .life-quiet span {
+    transition: none;
+  }
+
+  .life-card:hover .life-photo .reveal img,
+  .life-card:focus-visible .life-photo .reveal img,
+  .life-card:hover .life-more span,
+  .life-card:focus-visible .life-more span {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .life-photo .reveal img,
+  .life-more span {
+    transition: transform 560ms ease;
+  }
+}

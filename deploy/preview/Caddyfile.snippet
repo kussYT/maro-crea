@@ -1,0 +1,17 @@
+# Bloc à ajouter. Ne pas remplacer le Caddyfile existant.
+# Le port 3027 doit être confirmé libre sur 127.0.0.1 avant usage.
+# Générer le hachage sur le VPS : caddy hash-password
+# Ne pas écrire le mot de passe en clair ici.
+
+maro-preview.versatech-dev.fr {
+	basic_auth {
+		romane CHANGEMENT_HASH_CADDY
+	}
+
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3027
+}
