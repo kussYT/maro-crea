@@ -122,11 +122,12 @@ function cardCopy(title: string, generic: string, proposal: string, text: string
 }
 
 export function composeHome(cms: HomeContent, projects: PublicProjectCard[], demoEnabled: boolean): HomeViewModel {
-  const family = visual(cms.hero, demoHero.family, demoEnabled)
-  const couple = cms.hero
-    ? { image: shift(cms.hero, 32, 46), illustrative: false }
-    : visual(null, demoHero.couple, demoEnabled)
-  const pro = visual(cms.heroSecondary, demoHero.pro, demoEnabled)
+  const covers = projects.flatMap((project) => project.cover ? [project.cover] : [])
+  const hero = cms.hero ?? covers[0] ?? null
+  const alternatives = covers.filter((cover) => cover.src !== hero?.src)
+  const family = visual(hero, demoHero.family, demoEnabled)
+  const couple = visual(alternatives[0] ?? (hero ? shift(hero, 32, 46) : null), demoHero.couple, demoEnabled)
+  const pro = visual(cms.heroSecondary ?? alternatives[1] ?? null, demoHero.pro, demoEnabled)
   const particuliersCopy = cardCopy(
     cms.particuliersTitle,
     'Particuliers',
@@ -155,7 +156,7 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
       text: particuliersCopy.text,
       href: '/particuliers',
       action: 'Découvrir les séances',
-      image: cms.hero ? family : visual(null, demoCards.particuliers, demoEnabled),
+      image: hero ? family : visual(null, demoCards.particuliers, demoEnabled),
     },
     professionnels: {
       kicker: 'Professionnels',

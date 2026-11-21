@@ -123,6 +123,9 @@ export function ParticuliersView({
       ? { src, srcSet: '', alt: illustrativeAlt, width: 1152, height: 864, focalX, focalY }
       : null
 
+  const coverFor = (offering: string) =>
+    projects.find((project) => project.cover && project.offerings.includes(offering))?.cover ?? null
+
   const offers =
     page.sessionTypes.length > 0
       ? page.sessionTypes.slice(0, 8).map((item, index) => ({
@@ -143,7 +146,7 @@ export function ParticuliersView({
           text: item.text,
           href: galleryHref(item.seance),
           contact: contactHref(item.seance),
-          image: still(item.still, item.focalX, item.focalY),
+          image: coverFor(item.seance) ?? still(item.still, item.focalX, item.focalY),
         }))
 
   const steps = page.steps.length > 0 ? page.steps : proposedSteps
@@ -181,7 +184,7 @@ export function ParticuliersView({
         </div>
         <figure className="life-hero-visual">
           <div className="life-photo life-hero-photo">
-            <Photo image={still(family, 64, 40)} priority sizes="(min-width: 900px) 52vw, 100vw" />
+            <Photo image={coverFor('famille') ?? realFrames[0] ?? still(family, 64, 40)} priority sizes="(min-width: 900px) 52vw, 100vw" />
           </div>
           <figcaption>
             Des souvenirs vrais, à votre image.
@@ -211,24 +214,24 @@ export function ParticuliersView({
         <ul className="life-grid">
           {offers.map((offer) => (
             <li key={offer.id}>
-              <a className="life-card" href={offer.href}>
-                <span className="life-photo life-card-photo">
-                  <Photo image={offer.image} sizes="(min-width: 900px) 36vw, 100vw" />
-                </span>
+              <a className={offer.image ? 'life-card' : 'life-card is-text-only'} href={offer.image ? offer.href : offer.contact}>
+                {offer.image ? (
+                  <span className="life-photo life-card-photo">
+                    <Photo image={offer.image} sizes="(min-width: 900px) 36vw, 100vw" />
+                  </span>
+                ) : null}
                 <span className="life-card-copy">
                   <span className="life-index">{offer.index}</span>
                   {offer.category ? <span className="life-index">{offer.category}</span> : null}
                   <h3>{offer.title}</h3>
                   {offer.text ? <p>{offer.text}</p> : null}
                   <span className="life-more">
-                    Découvrir les réalisations
+                    {offer.image ? 'Découvrir les réalisations' : 'Parler de votre séance'}
                     <span aria-hidden="true">→</span>
                   </span>
                 </span>
               </a>
-              <a className="life-follow" href={offer.contact}>
-                Discuter de votre séance
-              </a>
+              {offer.image ? <a className="life-follow" href={offer.contact}>Discuter de votre séance</a> : null}
             </li>
           ))}
         </ul>

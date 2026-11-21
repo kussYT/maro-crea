@@ -1511,3 +1511,13 @@
     opacity: 1;
   }
 }
+
+.hero-photo.is-original .reveal img {
+  filter: none;
+}
+
+.audience-card.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  padding: 1.25rem;
+}
