@@ -83,20 +83,24 @@ function Frame({ image, priority = false, sizes }: { image: PublicImage; priorit
 
 export function AboutView({
   about,
+  demo,
   visionImage,
   familyImage,
   craftImage,
   photos,
 }: {
   about: AboutContent
-  visionImage: PublicImage
-  familyImage: PublicImage
-  craftImage: PublicImage
+  demo: boolean
+  visionImage: PublicImage | null
+  familyImage: PublicImage | null
+  craftImage: PublicImage | null
   photos: AboutPhoto[]
 }) {
+  const portrait = about.portrait ?? (demo ? portraitFallback : null)
+
   return (
     <article className="about">
-      <section className="about-hero">
+      <section className={portrait ? 'about-hero' : 'about-hero is-text-only'}>
         <div className="about-hero-copy">
           <p className="about-kicker">À propos</p>
           {about.headline ? (
@@ -114,15 +118,19 @@ export function AboutView({
             <Arrow />
           </Link>
         </div>
-        <div className="about-hero-photo">
-          <Frame image={about.portrait ?? portraitFallback} priority sizes="(min-width: 800px) 52vw, 100vw" />
-        </div>
+        {portrait ? (
+          <div className="about-hero-photo">
+            <Frame image={portrait} priority sizes="(min-width: 800px) 52vw, 100vw" />
+          </div>
+        ) : null}
       </section>
 
-      <section className="about-vision">
-        <div className="about-vision-photo">
-          <Frame image={visionImage} sizes="(min-width: 900px) 42vw, 100vw" />
-        </div>
+      <section className={visionImage ? 'about-vision' : 'about-vision is-text-only'}>
+        {visionImage ? (
+          <div className="about-vision-photo">
+            <Frame image={visionImage} sizes="(min-width: 900px) 42vw, 100vw" />
+          </div>
+        ) : null}
         <div className="about-vision-copy">
           <p className="about-kicker">Ma vision</p>
           <h2>
@@ -151,8 +159,8 @@ export function AboutView({
         <p className="about-kicker">Mon univers</p>
         <h2>Deux univers, une même approche.</h2>
         <div className="about-paths">
-          <Link className="about-card" href="/particuliers">
-            <Frame image={familyImage} sizes="(min-width: 800px) 46vw, 100vw" />
+          <Link className={familyImage ? 'about-card' : 'about-card is-text-only'} href="/particuliers">
+            {familyImage ? <Frame image={familyImage} sizes="(min-width: 800px) 46vw, 100vw" /> : null}
             <span className="about-card-copy">
               <span className="about-card-title">Particuliers</span>
               <span>Immortaliser vos moments de vie, vos liens et vos émotions.</span>
@@ -162,8 +170,8 @@ export function AboutView({
               </span>
             </span>
           </Link>
-          <Link className="about-card" href="/professionnels">
-            <Frame image={craftImage} sizes="(min-width: 800px) 46vw, 100vw" />
+          <Link className={craftImage ? 'about-card' : 'about-card is-text-only'} href="/professionnels">
+            {craftImage ? <Frame image={craftImage} sizes="(min-width: 800px) 46vw, 100vw" /> : null}
             <span className="about-card-copy">
               <span className="about-card-title">Professionnels</span>
               <span>Mettre en lumière votre savoir-faire, vos projets et votre activité.</span>

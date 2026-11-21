@@ -710,6 +710,7 @@
 }
 
 .viewer-stage {
+  touch-action: pan-y pinch-zoom;
   display: grid;
   place-items: center;
   grid-column: 2;
@@ -1065,4 +1066,8 @@
   .folio-card:focus-visible .folio-arrow {
     transform: translateX(0.16rem);
   }
+}
+
+#portfolio-titre {
+  scroll-margin-top: 6rem;
 }

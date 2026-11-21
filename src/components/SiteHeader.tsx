@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 const links = [
   { href: '/', label: 'Accueil' },
@@ -83,6 +83,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const panelId = useId()
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setOpen(false)
@@ -99,7 +100,10 @@ export function SiteHeader({
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButton.current?.focus()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -114,6 +118,7 @@ export function SiteHeader({
         <button
           type="button"
           className="menu-toggle"
+          ref={menuButton}
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}

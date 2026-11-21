@@ -38,7 +38,14 @@ export function returnToken(input: {
 }
 
 export function hrefFromToken(token: string | undefined) {
-  if (!token) return '/realisations'
+  if (typeof token !== 'string' || !token) return '/realisations'
+  if (token.startsWith('univers:')) {
+    const [, audience, offering] = token.split(':')
+    if (!isPortfolioAudience(audience)) return '/realisations'
+    const param = audience === 'particuliers' ? 'seance' : 'prestation'
+    const query = isPortfolioOffering(audience, offering) ? `?${param}=${encodeURIComponent(offering)}` : ''
+    return `/${audience}${query}#${audience === 'particuliers' ? 'galeries' : 'projets'}`
+  }
   const [categorie, prestation, tri] = token.split(':')
   return portfolioHref({
     categorie: isPortfolioAudience(categorie) ? categorie : null,

@@ -20,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${title}`,
     },
     description: settings.description || 'Site en préparation. Les contenus publics ne sont pas encore publiés.',
+    icons: { icon: '/brand/logo.png' },
     robots: indexable ? undefined : { index: false, follow: false },
   }
 }

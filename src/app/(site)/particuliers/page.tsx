@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { ParticuliersView } from '@/components/particuliers/ParticuliersView'
-import { loadParticuliersPage, loadProjects, loadServices, loadTestimonials } from '@/lib/content/public'
+import { loadParticuliersPage, loadPortfolio, loadProjects, loadServices, loadTestimonials } from '@/lib/content/public'
 import { offeringFromParam } from '@/lib/galleries/offers'
 import { isHomeDemoEnabled } from '@/lib/home/demo'
 
@@ -21,9 +21,10 @@ type Args = {
 export default async function ParticuliersPage({ searchParams }: Args) {
   const params = await searchParams
   const seance = offeringFromParam(params.seance, 'particuliers')
-  const [page, services, projects, testimonials] = await Promise.all([
+  const [page, services, portfolio, projects, testimonials] = await Promise.all([
     loadParticuliersPage(),
     loadServices('particuliers'),
+    loadPortfolio({ audience: 'particuliers', offering: seance }),
     loadProjects({ audience: 'particuliers' }),
     loadTestimonials({ audience: 'particuliers' }),
   ])
@@ -32,6 +33,7 @@ export default async function ParticuliersPage({ searchParams }: Args) {
     <ParticuliersView
       page={page}
       services={services}
+      portfolio={portfolio}
       projects={projects}
       testimonials={testimonials}
       demo={isHomeDemoEnabled()}

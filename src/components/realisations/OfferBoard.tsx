@@ -1,6 +1,6 @@
 import { ProjectGrid } from '@/components/realisations/Portfolio'
 import type { PublicProjectCard } from '@/lib/content/public'
-import { contactPath, filterByOffering } from '@/lib/galleries/offers'
+import { contactPath } from '@/lib/galleries/offers'
 
 import '@/app/(site)/realisations/realisations.css'
 
@@ -11,6 +11,7 @@ export function OfferBoard({
   active,
   options,
   items,
+  total,
   audience,
   contactLabel,
 }: {
@@ -20,6 +21,7 @@ export function OfferBoard({
   active: string | null
   options: readonly { id: string; label: string }[]
   items: PublicProjectCard[]
+  total: number
   audience: 'particuliers' | 'professionnels'
   contactLabel: string
 }) {
@@ -28,7 +30,6 @@ export function OfferBoard({
     if (!value) return `${base}${hash}`
     return `${base}?${param}=${encodeURIComponent(value)}${hash}`
   }
-  const shown = filterByOffering(items, active)
 
   return (
     <div className="offer-board">
@@ -42,15 +43,15 @@ export function OfferBoard({
           </a>
         ))}
       </nav>
-      {shown.length > 0 ? (
+      {items.length > 0 ? (
         <ProjectGrid
           key={active ?? 'toutes'}
-          initial={shown}
-          total={shown.length}
+          initial={items}
+          total={total}
           audience={audience}
           offering={active}
           sort="recents"
-          returnToken={null}
+          returnToken={`univers:${audience}:${active ?? ''}`}
         />
       ) : (
         <p className="folio-empty">Les réalisations de cette prestation apparaîtront ici.</p>

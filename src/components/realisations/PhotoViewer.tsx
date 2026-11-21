@@ -50,7 +50,7 @@ export function PhotoViewer({ photos }: { photos: ViewerPhoto[] }) {
       if (event.key !== 'Tab') return
       const root = dialogRef.current
       if (!root) return
-      const items = [...root.querySelectorAll<HTMLElement>('button')]
+      const items = [...root.querySelectorAll<HTMLElement>('button:not(:disabled)')]
       if (items.length === 0) return
       const first = items[0]
       const last = items[items.length - 1]
@@ -198,6 +198,9 @@ function Viewer({
         onPointerDown={(event) => {
           startX.current = event.clientX
         }}
+        onPointerCancel={() => {
+          startX.current = null
+        }}
         onPointerUp={(event) => {
           if (startX.current == null) return
           const delta = event.clientX - startX.current
@@ -208,6 +211,8 @@ function Viewer({
       >
         <img
           src={photo.image.src}
+          srcSet={photo.image.srcSet || undefined}
+          sizes="(min-width: 960px) 88vw, 100vw"
           alt={photo.image.alt}
           width={photo.image.width ?? undefined}
           height={photo.image.height ?? undefined}

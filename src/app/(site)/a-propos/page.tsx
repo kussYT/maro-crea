@@ -54,9 +54,10 @@ export default async function AboutPage() {
   return (
     <AboutView
       about={about}
-      visionImage={about.visionImage ?? still('/demo/folio-vase.jpg', 864, 1152)}
-      familyImage={still('/demo/folio-famille.jpg', 1152, 864)}
-      craftImage={still('/demo/folio-ceramique.jpg', 1152, 864)}
+      demo={demo}
+      visionImage={about.visionImage ?? (demo ? still('/demo/folio-vase.jpg', 864, 1152) : null)}
+      familyImage={demo ? still('/demo/folio-famille.jpg', 1152, 864) : null}
+      craftImage={demo ? still('/demo/folio-ceramique.jpg', 1152, 864) : null}
       photos={photos}
     />
   )

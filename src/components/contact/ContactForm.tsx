@@ -75,16 +75,15 @@ export function ContactForm({
           {state.message}
         </p>
       ) : null}
-      <input type="hidden" name="profile" value={values.profile} />
-      <div className="contact-switch" role="radiogroup" aria-label="Profil">
-        <button type="button" role="radio" aria-checked={values.profile === 'particulier'} className={values.profile === 'particulier' ? 'is-active' : undefined} onClick={() => setProfile('particulier')}>
-          <PersonIcon />
-          Particulier
-        </button>
-        <button type="button" role="radio" aria-checked={values.profile === 'professionnel'} className={values.profile === 'professionnel' ? 'is-active' : undefined} onClick={() => setProfile('professionnel')}>
-          <WorkIcon />
-          Professionnel
-        </button>
+      <div className="contact-switch" role="group" aria-label="Profil">
+        <label>
+          <input type="radio" name="profile" value="particulier" checked={values.profile === 'particulier'} onChange={() => setProfile('particulier')} />
+          <span><PersonIcon /> Particulier</span>
+        </label>
+        <label>
+          <input type="radio" name="profile" value="professionnel" checked={values.profile === 'professionnel'} onChange={() => setProfile('professionnel')} />
+          <span><WorkIcon /> Professionnel</span>
+        </label>
       </div>
       <div className="contact-grid">
         <Field id="contact-firstName" name="firstName" label="Prénom" required autoComplete="given-name" value={values.firstName} error={state.errors.firstName} onChange={(firstName) => setValues((current) => ({ ...current, firstName }))} />
