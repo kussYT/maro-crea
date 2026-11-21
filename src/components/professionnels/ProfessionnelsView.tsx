@@ -127,7 +127,7 @@ function Mark({ name }: { name: (typeof points)[number]['icon'] }) {
 export function ProfessionnelsView({
   page,
   services,
-  projects,
+  portfolio,
   references,
   testimonials,
   demo,
@@ -135,7 +135,7 @@ export function ProfessionnelsView({
 }: {
   page: PageCopy
   services: PublicService[]
-  projects: PublicProjectCard[]
+  portfolio: { projects: PublicProjectCard[]; total: number }
   references: PublicReference[]
   testimonials: PublicTestimonial[]
   demo: boolean
@@ -291,7 +291,8 @@ export function ProfessionnelsView({
           anchor="projets"
           active={prestation}
           options={proOfferings}
-          items={projects}
+          items={portfolio.projects}
+          total={portfolio.total}
           audience="professionnels"
           contactLabel="Discuter de votre projet"
         />

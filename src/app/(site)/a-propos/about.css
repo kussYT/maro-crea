@@ -474,3 +474,18 @@
     transition: none;
   }
 }
+
+.about-hero.is-text-only,
+.about-vision.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-card.is-text-only {
+  min-height: auto;
+}
+
+.about-card.is-text-only .about-card-copy {
+  position: static;
+  padding: 1.5rem;
+  background: none;
+}

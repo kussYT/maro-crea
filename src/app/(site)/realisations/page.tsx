@@ -83,8 +83,7 @@ export default async function RealisationsPage({ searchParams }: Args) {
             <Link
               key={universe.id}
               className={active ? 'folio-universe is-on' : 'folio-universe'}
-              href={portfolioHref({ categorie: universe.id, tri })}
-              scroll={false}
+              href={`${portfolioHref({ categorie: universe.id, tri })}#portfolio-titre`}
               aria-current={active ? 'true' : undefined}
             >
               <span className="folio-photo">
@@ -105,7 +104,7 @@ export default async function RealisationsPage({ searchParams }: Args) {
 
       <section className="folio-board" aria-labelledby="portfolio-titre">
         <div className="folio-explore-head">
-          <h2 id="portfolio-titre">Explorez les réalisations</h2>
+          <h2 id="portfolio-titre" tabIndex={-1}>Explorez les réalisations</h2>
           <p className="folio-explore-label">Galeries photographiques</p>
         </div>
         {filters ? (

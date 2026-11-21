@@ -104,6 +104,7 @@ function Photo({
 export function ParticuliersView({
   page,
   services,
+  portfolio,
   projects,
   testimonials,
   demo,
@@ -111,6 +112,7 @@ export function ParticuliersView({
 }: {
   page: PageCopy
   services: PublicService[]
+  portfolio: { projects: PublicProjectCard[]; total: number }
   projects: PublicProjectCard[]
   testimonials: PublicTestimonial[]
   demo: boolean
@@ -246,7 +248,8 @@ export function ParticuliersView({
           anchor="galeries"
           active={seance}
           options={lifeOfferings}
-          items={projects}
+          items={portfolio.projects}
+          total={portfolio.total}
           audience="particuliers"
           contactLabel="Discuter de votre séance"
         />

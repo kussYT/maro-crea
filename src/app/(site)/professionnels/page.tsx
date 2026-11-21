@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ProfessionnelsView } from '@/components/professionnels/ProfessionnelsView'
 import {
   loadProfessionnelsPage,
-  loadProjects,
+  loadPortfolio,
   loadReferences,
   loadServices,
   loadTestimonials,
@@ -30,10 +30,10 @@ type Args = {
 export default async function ProfessionnelsPage({ searchParams }: Args) {
   const params = await searchParams
   const prestation = offeringFromParam(params.prestation, 'professionnels')
-  const [page, services, projects, references, testimonials] = await Promise.all([
+  const [page, services, portfolio, references, testimonials] = await Promise.all([
     loadProfessionnelsPage(),
     loadServices('professionnels'),
-    loadProjects({ audience: 'professionnels' }),
+    loadPortfolio({ audience: 'professionnels', offering: prestation }),
     loadReferences(),
     loadTestimonials({ audience: 'professionnels' }),
   ])
@@ -42,7 +42,7 @@ export default async function ProfessionnelsPage({ searchParams }: Args) {
     <ProfessionnelsView
       page={page}
       services={services}
-      projects={projects}
+      portfolio={portfolio}
       references={references}
       testimonials={testimonials}
       demo={isHomeDemoEnabled()}

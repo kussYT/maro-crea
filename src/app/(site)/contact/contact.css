@@ -184,7 +184,18 @@
   margin-bottom: 1.15rem;
 }
 
-.contact-switch button {
+.contact-switch label {
+  position: relative;
+}
+
+.contact-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-switch label > span {
   display: flex;
   min-height: 3.15rem;
   align-items: center;
@@ -199,7 +210,7 @@
   cursor: pointer;
 }
 
-.contact-switch button.is-active {
+.contact-switch input:checked + span {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--ivory);
@@ -269,7 +280,7 @@
 .contact-field input:focus-visible,
 .contact-field select:focus-visible,
 .contact-field textarea:focus-visible,
-.contact-switch button:focus-visible {
+.contact-switch input:focus-visible + span {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
