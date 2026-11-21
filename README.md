@@ -98,3 +98,9 @@ PostgreSQL n’est pas branché. Le passage, avant la saisie des contenus réels
 4. Vérifier une sauvegarde et une restauration sur un jeu d’essai.
 
 L’hébergeur, le stockage de fichiers de production et le service d’e-mail ne sont pas choisis.
+
+## Importer des galeries en brouillon
+
+Préparer des images WebP déjà recadrées et un manifeste JSON privé. Chaque série indique un `slug`, un `title`, une `offering` (`famille`, `grossesse` ou `evenements`) et un tableau ordonné `photos`. Chaque photo indique `file`, le chemin relatif au manifeste, et `alt`, sa description. La première photo sert de couverture. Donner à chaque fichier un nom unique dans la médiathèque, par exemple `maro-automne-en-famille-01.webp`.
+
+Après migration de la base de travail, exécuter `pnpm payload run scripts/import-gallery-drafts.mts chemin/galeries.json` avec la configuration Payload de cette base. Une relance ignore les projets déjà présents et réutilise les médias de même nom. Vérifier les brouillons dans Payload. La publication et la confirmation des droits se font depuis l’admin une fois la sélection approuvée.
