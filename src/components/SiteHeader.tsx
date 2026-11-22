@@ -81,7 +81,7 @@ export function SiteHeader({
     pathname === '/a-propos' ||
     pathname === '/contact'
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [desktopHidden, setDesktopHidden] = useState(false)
   const panelId = useId()
   const menuButton = useRef<HTMLButtonElement>(null)
 
@@ -90,12 +90,34 @@ export function SiteHeader({
   }, [pathname])
 
   useEffect(() => {
-    if (!floating) return
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
+    const desktop = window.matchMedia('(min-width: 901px)')
+    let previousY = window.scrollY
+
+    function reset() {
+      previousY = window.scrollY
+      setDesktopHidden(false)
+    }
+
+    function onScroll() {
+      const y = Math.max(0, window.scrollY)
+      if (!desktop.matches || y <= 8) {
+        reset()
+        return
+      }
+
+      if (Math.abs(y - previousY) < 6) return
+      setDesktopHidden(y > previousY && y > 72)
+      previousY = y
+    }
+
+    reset()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [floating])
+    desktop.addEventListener('change', reset)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      desktop.removeEventListener('change', reset)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (!open) return
@@ -110,7 +132,7 @@ export function SiteHeader({
   }, [open])
 
   return (
-    <header className={floating ? `site-header is-home${scrolled ? ' is-scrolled' : ''}` : 'site-header'}>
+    <header className={`site-header${floating ? ' is-home' : ''}${desktopHidden ? ' is-desktop-hidden' : ''}`}>
       <div className="header-bar">
         <Link className="brand" href="/" aria-label="Maro Créa, accueil">
           <img src="/brand/logo.png" alt="" width={720} height={747} />
@@ -119,11 +141,16 @@ export function SiteHeader({
           type="button"
           className="menu-toggle"
           ref={menuButton}
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? 'Fermer' : 'Menu'}
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
         <nav id={panelId} className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Navigation principale">
           {links.map((link) => {

@@ -56,19 +56,17 @@ export function HomeOpening({
         {intro ? <p className="hero-intro">{intro}</p> : null}
         <div className="hero-actions">
           <Link className="pill is-solid" href="/realisations">
-            Découvrir mes réalisations
-            <span aria-hidden="true">→</span>
+            Voir les réalisations
           </Link>
-          <Link className="pill" href="/contact">
+          <Link className="pill is-secondary" href="/contact">
             Parler de votre projet
-            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
       <div className="hero-photos">
-        <Photo visual={family} variant="family" priority sizes="(min-width: 801px) 34vw, 50vw" />
-        <Photo visual={couple} variant="couple" priority sizes="(min-width: 801px) 40vw, 100vw" />
-        <Photo visual={pro} variant="pro" sizes="(min-width: 801px) 30vw, 50vw" />
+        <Photo visual={family} variant="family" sizes="(min-width: 701px) 31vw, 1px" />
+        <Photo visual={couple} variant="couple" priority sizes="(min-width: 701px) 39vw, 100vw" />
+        <Photo visual={pro} variant="pro" sizes="(min-width: 701px) 31vw, 1px" />
       </div>
     </section>
   )
