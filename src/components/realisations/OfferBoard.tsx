@@ -14,6 +14,7 @@ export function OfferBoard({
   total,
   audience,
   contactLabel,
+  emptyMessage = 'Les réalisations de cette prestation apparaîtront ici.',
 }: {
   base: '/particuliers' | '/professionnels'
   param: 'seance' | 'prestation'
@@ -24,6 +25,7 @@ export function OfferBoard({
   total: number
   audience: 'particuliers' | 'professionnels'
   contactLabel: string
+  emptyMessage?: string
 }) {
   const href = (value: string | null) => {
     const hash = `#${anchor}`
@@ -54,7 +56,7 @@ export function OfferBoard({
           returnToken={`univers:${audience}:${active ?? ''}`}
         />
       ) : (
-        <p className="folio-empty">Les réalisations de cette prestation apparaîtront ici.</p>
+        <p className="folio-empty">{emptyMessage}</p>
       )}
       <a className="offer-contact" href={contactPath(audience, active)}>
         {contactLabel}

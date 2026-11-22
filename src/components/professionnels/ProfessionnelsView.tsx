@@ -128,6 +128,7 @@ export function ProfessionnelsView({
   page,
   services,
   portfolio,
+  hasProjects,
   references,
   testimonials,
   demo,
@@ -136,6 +137,7 @@ export function ProfessionnelsView({
   page: PageCopy
   services: PublicService[]
   portfolio: { projects: PublicProjectCard[]; total: number }
+  hasProjects: boolean
   references: PublicReference[]
   testimonials: PublicTestimonial[]
   demo: boolean
@@ -147,13 +149,13 @@ export function ProfessionnelsView({
 
   return (
     <article className="pro">
-      <section className="pro-hero">
+      <section className={hero ? 'pro-hero' : 'pro-hero is-text-only'}>
         {hero ? (
           <div className="pro-photo pro-hero-photo">
             <Photo image={hero} priority sizes="(min-width: 800px) 68vw, 100vw" />
           </div>
         ) : null}
-        <div className="pro-hero-shade" aria-hidden="true" />
+        {hero ? <div className="pro-hero-shade" aria-hidden="true" /> : null}
         <div className="pro-hero-copy">
           <p className="pro-kicker">
             Professionnels
@@ -167,14 +169,11 @@ export function ProfessionnelsView({
           </h1>
           <p>{page.intro ?? heroText}</p>
           <div className="pro-hero-actions">
-            <Link className="pro-button" href={contactHref()}>
-              Discuter de votre projet
-              <span aria-hidden="true">→</span>
-            </Link>
-            <a className="pro-quiet" href={portfolio.total ? '#projets' : '#prestations'}>
-              {portfolio.total ? 'Voir les réalisations' : 'Voir les prestations'}
+            <a className="pro-button" href={hasProjects || prestation ? '#projets' : '#prestations'}>
+              {hasProjects || prestation ? 'Voir les réalisations' : 'Voir les prestations'}
               <span aria-hidden="true">↓</span>
             </a>
+            <Link className="pro-quiet" href={contactHref()}>Discuter de votre projet</Link>
           </div>
         </div>
       </section>
@@ -196,7 +195,7 @@ export function ProfessionnelsView({
         <ul>
           {offers.map((offer) => (
             <li key={offer.id}>
-              <a className="pro-card" href={portfolio.total ? galleryHref(offer.id) : contactHref(offer.id)}>
+              <a className="pro-card" href={hasProjects ? galleryHref(offer.id) : contactHref(offer.id)}>
                 {demo ? (
                   <span className="pro-photo pro-card-photo">
                     <Photo image={still(demo, offer.still, offer.focalX, offer.focalY)} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 46vw, 100vw" />
@@ -206,12 +205,12 @@ export function ProfessionnelsView({
                   <h3>{offer.title}</h3>
                   <p>{offer.text}</p>
                   <span className="pro-more">
-                    {portfolio.total ? 'Découvrir les réalisations' : 'Parler de votre projet'}
+                    {hasProjects ? 'Découvrir les réalisations' : 'Parler de votre projet'}
                     <span aria-hidden="true">→</span>
                   </span>
                 </span>
               </a>
-              {portfolio.total ? <a className="pro-follow" href={contactHref(offer.id)}>Discuter de votre projet</a> : null}
+              {hasProjects ? <a className="pro-follow" href={contactHref(offer.id)}>Discuter de votre projet</a> : null}
             </li>
           ))}
         </ul>
@@ -278,31 +277,34 @@ export function ProfessionnelsView({
         </div>
       </section>
 
-      <section className="pro-projects is-board" id="projets">
-        <div className="pro-projects-copy">
-          <p className="pro-kicker">
-            Quelques projets
-            <span aria-hidden="true" />
-          </p>
-          <h2>Des collaborations en images.</h2>
-          <p>Ouvrez un dossier pour voir les photographies, ou contactez-moi si le projet est déjà précis.</p>
-          <Link className="pro-button is-ink" href="/realisations?categorie=professionnels">
-            Explorer les réalisations
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <OfferBoard
-          base="/professionnels"
-          param="prestation"
-          anchor="projets"
-          active={prestation}
-          options={proOfferings}
-          items={portfolio.projects}
-          total={portfolio.total}
-          audience="professionnels"
-          contactLabel="Discuter de votre projet"
-        />
-      </section>
+      {hasProjects || prestation ? (
+        <section className="pro-projects is-board" id="projets">
+          <div className="pro-projects-copy">
+            <p className="pro-kicker">
+              Quelques projets
+              <span aria-hidden="true" />
+            </p>
+            <h2>{portfolio.total ? 'Des collaborations en images.' : 'Réalisations par prestation'}</h2>
+            {portfolio.total ? <p>Ouvrez un dossier pour voir les photographies.</p> : null}
+            {hasProjects ? <Link className="pro-button is-ink" href="/realisations?categorie=professionnels">
+              Explorer les réalisations
+              <span aria-hidden="true">→</span>
+            </Link> : null}
+          </div>
+          <OfferBoard
+            base="/professionnels"
+            param="prestation"
+            anchor="projets"
+            active={prestation}
+            options={proOfferings}
+            items={portfolio.projects}
+            total={portfolio.total}
+            audience="professionnels"
+            contactLabel="Discuter de votre projet"
+            emptyMessage="Aucune réalisation publiée pour cette prestation. Parlons de ce que vous souhaitez créer."
+          />
+        </section>
+      ) : null}
 
       {references.length > 0 ? (
         <section className="pro-published">

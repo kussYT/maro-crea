@@ -172,14 +172,11 @@ export function ParticuliersView({
           </h1>
           <p className="life-lead">{page.intro ?? heroText}</p>
           <div className="life-actions">
-            <Link className="life-button" href={contactHref()}>
-              Parlons de votre séance
-              <span aria-hidden="true">→</span>
-            </Link>
-            <a className="life-quiet" href="#prestations">
-              Découvrir les prestations
+            <a className="life-button" href="#prestations">
+              Voir les séances
               <span aria-hidden="true">↓</span>
             </a>
+            <Link className="life-quiet" href={contactHref()}>Parlons de votre séance</Link>
           </div>
         </div>
         <figure className="life-hero-visual">
@@ -291,25 +288,27 @@ export function ParticuliersView({
         </section>
       ) : null}
 
-      <section className="life-glance">
-        <div className="life-glance-head">
-          <h2>Quelques instants, en images.</h2>
-          <p>
-            Un aperçu de ces histoires photographiées, à découvrir plus en détail dans mes réalisations.
-          </p>
-        </div>
-        <div className={`life-mosaic ${glanceCount}`}>
-          {frames.map((image, index) => (
-            <div className={index === 0 ? 'life-photo is-tall' : 'life-photo'} key={`regard-${index}`}>
-              <Photo image={image} sizes={index === 0 ? '(min-width: 900px) 34vw, 100vw' : '(min-width: 900px) 22vw, 50vw'} />
-            </div>
-          ))}
-        </div>
-        <Link className="life-quiet is-strong" href="/realisations?categorie=particuliers">
-          Explorer les réalisations
-          <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+      {illustrative && demo ? (
+        <section className="life-glance">
+          <div className="life-glance-head">
+            <h2>Quelques instants, en images.</h2>
+            <p>
+              Un aperçu de ces histoires photographiées, à découvrir plus en détail dans mes réalisations.
+            </p>
+          </div>
+          <div className={`life-mosaic ${glanceCount}`}>
+            {frames.map((image, index) => (
+              <div className={index === 0 ? 'life-photo is-tall' : 'life-photo'} key={`regard-${index}`}>
+                <Photo image={image} sizes={index === 0 ? '(min-width: 900px) 34vw, 100vw' : '(min-width: 900px) 22vw, 50vw'} />
+              </div>
+            ))}
+          </div>
+          <Link className="life-quiet is-strong" href="/realisations?categorie=particuliers">
+            Explorer les réalisations
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      ) : null}
 
       {testimonials.length > 0 ? (
         <section className="life-notes">
