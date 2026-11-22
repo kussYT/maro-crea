@@ -143,12 +143,16 @@ export function ProfessionnelsView({
 }) {
   const steps = page.method.length > 0 ? page.method : proposedSteps
 
+  const hero = portfolio.projects.find((project) => project.cover)?.cover ?? still(demo, wheel, 68, 42)
+
   return (
     <article className="pro">
       <section className="pro-hero">
-        <div className="pro-photo pro-hero-photo">
-          <Photo image={still(demo, wheel, 68, 42)} priority sizes="(min-width: 800px) 68vw, 100vw" />
-        </div>
+        {hero ? (
+          <div className="pro-photo pro-hero-photo">
+            <Photo image={hero} priority sizes="(min-width: 800px) 68vw, 100vw" />
+          </div>
+        ) : null}
         <div className="pro-hero-shade" aria-hidden="true" />
         <div className="pro-hero-copy">
           <p className="pro-kicker">
@@ -167,8 +171,8 @@ export function ProfessionnelsView({
               Discuter de votre projet
               <span aria-hidden="true">→</span>
             </Link>
-            <a className="pro-quiet" href="#projets">
-              Voir des exemples
+            <a className="pro-quiet" href={portfolio.total ? '#projets' : '#prestations'}>
+              {portfolio.total ? 'Voir les réalisations' : 'Voir les prestations'}
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -192,22 +196,22 @@ export function ProfessionnelsView({
         <ul>
           {offers.map((offer) => (
             <li key={offer.id}>
-              <a className="pro-card" href={galleryHref(offer.id)}>
-                <span className="pro-photo pro-card-photo">
-                  <Photo image={still(demo, offer.still, offer.focalX, offer.focalY)} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 46vw, 100vw" />
-                </span>
+              <a className="pro-card" href={portfolio.total ? galleryHref(offer.id) : contactHref(offer.id)}>
+                {demo ? (
+                  <span className="pro-photo pro-card-photo">
+                    <Photo image={still(demo, offer.still, offer.focalX, offer.focalY)} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 46vw, 100vw" />
+                  </span>
+                ) : null}
                 <span className="pro-card-copy">
                   <h3>{offer.title}</h3>
                   <p>{offer.text}</p>
                   <span className="pro-more">
-                    Découvrir les réalisations
+                    {portfolio.total ? 'Découvrir les réalisations' : 'Parler de votre projet'}
                     <span aria-hidden="true">→</span>
                   </span>
                 </span>
               </a>
-              <a className="pro-follow" href={contactHref(offer.id)}>
-                Discuter de votre projet
-              </a>
+              {portfolio.total ? <a className="pro-follow" href={contactHref(offer.id)}>Discuter de votre projet</a> : null}
             </li>
           ))}
         </ul>
@@ -223,10 +227,12 @@ export function ProfessionnelsView({
         </section>
       ) : null}
 
-      <section className="pro-approach">
-        <div className="pro-photo pro-approach-photo">
-          <Photo image={still(demo, bench, 70, 48)} sizes="(min-width: 900px) 46vw, 100vw" />
-        </div>
+      <section className={demo ? 'pro-approach' : 'pro-approach is-text-only'}>
+        {demo ? (
+          <div className="pro-photo pro-approach-photo">
+            <Photo image={still(demo, bench, 70, 48)} sizes="(min-width: 900px) 46vw, 100vw" />
+          </div>
+        ) : null}
         <div className="pro-approach-copy">
           <p className="pro-kicker">
             Mon approche

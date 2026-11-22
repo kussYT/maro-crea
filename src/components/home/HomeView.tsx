@@ -10,12 +10,10 @@ import { HomeTrust } from './HomeTrust'
 
 function AudienceCard({ card }: { card: HomeAudienceCard }) {
   return (
-    <article className="audience-card">
+    <article className={card.image.image ? 'audience-card' : 'audience-card is-text-only'}>
       {card.image.image ? (
         <RevealedImage image={card.image.image} sizes="(min-width: 981px) 24vw, (min-width: 641px) 46vw, 100vw" />
-      ) : (
-        <p className="audience-empty">Photographie à venir</p>
-      )}
+      ) : null}
       <div className="audience-copy">
         <p className="kicker">{card.kicker}</p>
         <h2>{card.title}</h2>

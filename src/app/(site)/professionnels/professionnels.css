@@ -710,3 +710,7 @@
     transition: transform 560ms ease;
   }
 }
+
+.pro-approach.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}

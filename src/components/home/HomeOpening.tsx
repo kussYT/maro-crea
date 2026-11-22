@@ -25,15 +25,11 @@ function Photo({
   sizes: string
 }) {
   if (!visual.image) {
-    return (
-      <div className={`hero-photo is-${variant} is-empty`}>
-        <p>Photographie à venir</p>
-      </div>
-    )
+    return null
   }
 
   return (
-    <div className={`hero-photo is-${variant}`}>
+    <div className={`hero-photo is-${variant}${visual.illustrative ? '' : ' is-original'}`}>
       <RevealedImage image={visual.image} priority={priority} sizes={sizes} />
     </div>
   )
