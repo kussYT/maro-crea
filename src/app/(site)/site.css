@@ -538,7 +538,7 @@ a {
 
   .site-nav > a {
     width: 100%;
-    padding: 0.35rem 0;
+    padding: 0.5rem 0.35rem;
   }
 
   .paths {
@@ -703,7 +703,7 @@ a {
     overscroll-behavior: contain;
     flex-direction: column;
     align-items: stretch;
-    padding: 0.4rem 0.35rem 0.55rem;
+    padding: 0.45rem 0.85rem 0.7rem;
     border: 1px solid var(--mobile-nav-border);
     border-radius: 1rem;
     background: var(--mobile-nav-background);
@@ -762,4 +762,14 @@ a {
   .site-header.is-home .header-bar {
     transition: background-color 220ms ease, border-color 220ms ease;
   }
+}
+
+.audience-hero-label {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }

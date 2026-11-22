@@ -169,7 +169,7 @@
   color: var(--sage);
 }
 
-.pro-hero-copy > p {
+.pro-hero-copy > p:last-of-type {
   max-width: 34rem;
   margin: 1.15rem 0 0;
   color: rgba(247, 244, 238, 0.86);
@@ -729,7 +729,7 @@
 
 .pro-hero.is-text-only .pro-kicker,
 .pro-hero.is-text-only h1 em,
-.pro-hero.is-text-only .pro-hero-copy > p {
+.pro-hero.is-text-only .pro-hero-copy > p:last-of-type {
   color: var(--ink-soft);
 }
 
@@ -744,4 +744,11 @@
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+@media (max-width: 640px) {
+  .pro .pro-approach.is-text-only,
+  .pro .pro-steps {
+    padding-block: 2.75rem;
+  }
 }

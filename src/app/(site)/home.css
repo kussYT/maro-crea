@@ -1156,7 +1156,7 @@
     display: grid;
     align-items: end;
     height: auto;
-    min-height: clamp(29rem, 69svh, 35rem);
+    min-height: clamp(32rem, 73svh, 39rem);
     margin-bottom: 1rem;
   }
 
@@ -1204,8 +1204,8 @@
       to top,
       #111d17 1%,
       rgba(17, 29, 23, 0.95) 24%,
-      rgba(17, 29, 23, 0.84) 55%,
-      rgba(17, 29, 23, 0.22) 78%,
+      rgba(17, 29, 23, 0.78) 48%,
+      rgba(17, 29, 23, 0.14) 74%,
       transparent 100%
     );
   }

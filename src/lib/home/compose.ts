@@ -83,10 +83,6 @@ function visual(image: PublicImage | null, demo: PublicImage, demoEnabled: boole
   return { image: null, illustrative: false }
 }
 
-function shift(image: PublicImage, focalX: number, focalY: number): PublicImage {
-  return { ...image, focalX, focalY }
-}
-
 function galleryItem(project: PublicProjectCard): HomeGalleryItem {
   return {
     id: project.id,
@@ -125,8 +121,8 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
   const covers = projects.flatMap((project) => project.cover ? [project.cover] : [])
   const hero = cms.hero ?? covers[0] ?? null
   const alternatives = covers.filter((cover) => cover.src !== hero?.src)
-  const family = visual(hero, demoHero.family, demoEnabled)
-  const couple = visual(alternatives[0] ?? (hero ? shift(hero, 32, 46) : null), demoHero.couple, demoEnabled)
+  const family = visual(alternatives[0] ?? null, demoHero.family, demoEnabled)
+  const couple = visual(hero, demoHero.couple, demoEnabled)
   const pro = visual(cms.heroSecondary ?? alternatives[1] ?? null, demoHero.pro, demoEnabled)
   const particuliersCopy = cardCopy(
     cms.particuliersTitle,
@@ -156,7 +152,7 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
       text: particuliersCopy.text,
       href: '/particuliers',
       action: 'Découvrir les séances',
-      image: hero ? family : visual(null, demoCards.particuliers, demoEnabled),
+      image: visual(alternatives[0] ?? hero, demoCards.particuliers, demoEnabled),
     },
     professionnels: {
       kicker: 'Professionnels',

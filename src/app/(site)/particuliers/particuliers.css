@@ -657,3 +657,20 @@
     margin-top: 1.15rem;
   }
 }
+
+@media (max-width: 640px) {
+  .life-hero {
+    gap: 1.4rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .life-hero-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .life-approach,
+  .life-offers {
+    padding-bottom: 2.75rem;
+  }
+}
