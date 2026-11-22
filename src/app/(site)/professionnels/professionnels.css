@@ -714,3 +714,34 @@
 .pro-approach.is-text-only {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.pro-hero.is-text-only {
+  min-height: 0;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.pro-hero.is-text-only .pro-hero-copy {
+  min-height: 0;
+  width: min(100%, 55rem);
+  padding: clamp(7.5rem, 12vw, 10rem) var(--page-pad) clamp(2.5rem, 6vw, 5rem);
+}
+
+.pro-hero.is-text-only .pro-kicker,
+.pro-hero.is-text-only h1 em,
+.pro-hero.is-text-only .pro-hero-copy > p {
+  color: var(--ink-soft);
+}
+
+.pro-hero.is-text-only .pro-button {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.pro-hero.is-text-only .pro-quiet {
+  padding-inline: 0;
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

@@ -647,3 +647,13 @@
   grid-template-columns: minmax(0, 1fr);
   min-height: auto;
 }
+
+@media (max-width: 640px) {
+  .life-hero .life-lead {
+    margin-top: 0.9rem;
+  }
+
+  .life-hero .life-actions {
+    margin-top: 1.15rem;
+  }
+}
