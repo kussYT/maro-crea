@@ -286,8 +286,10 @@
   text-decoration: none;
 }
 
-.life-follow:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .life-follow:hover {
+    text-decoration: underline;
+  }
 }
 
 .life-follow:focus-visible {
@@ -362,16 +364,6 @@
 .life-button span,
 .life-quiet span {
   display: inline-block;
-}
-
-.life-card:hover .life-photo .reveal img,
-.life-card:focus-visible .life-photo .reveal img {
-  transform: scale(1.035);
-}
-
-.life-card:hover .life-more span,
-.life-card:focus-visible .life-more span {
-  transform: translateX(0.22rem);
 }
 
 .life-published,
@@ -628,12 +620,6 @@
     transition: none;
   }
 
-  .life-card:hover .life-photo .reveal img,
-  .life-card:focus-visible .life-photo .reveal img,
-  .life-card:hover .life-more span,
-  .life-card:focus-visible .life-more span {
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -672,5 +658,15 @@
   .life-approach,
   .life-offers {
     padding-bottom: 2.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .life-card:hover .life-photo .reveal img {
+    transform: scale(1.035);
+  }
+
+  .life-card:hover .life-more span {
+    transform: translateX(0.22rem);
   }
 }

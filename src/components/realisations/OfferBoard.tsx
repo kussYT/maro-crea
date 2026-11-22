@@ -14,7 +14,7 @@ export function OfferBoard({
   total,
   audience,
   contactLabel,
-  emptyMessage = 'Les réalisations de cette prestation apparaîtront ici.',
+  emptyMessage = 'Aucune galerie publiée pour cette sélection.',
 }: {
   base: '/particuliers' | '/professionnels'
   param: 'seance' | 'prestation'
