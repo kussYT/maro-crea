@@ -1,0 +1,3 @@
+.missing {
+  padding-top: max(7.25rem, calc(var(--header-height) + 2rem));
+}

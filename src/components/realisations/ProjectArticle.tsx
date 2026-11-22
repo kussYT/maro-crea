@@ -23,6 +23,9 @@ export function ProjectArticle({
   photos: ViewerPhoto[]
   contactHref: string
 }) {
+  const photoCount = photos.length > 0 ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : null
+  const details = [photoCount, meta].filter(Boolean).join(' · ')
+
   return (
     <article className="folio-detail">
       {preview ? <p className="preview-banner">Aperçu authentifié. Ce projet n’est pas nécessairement publié.</p> : null}
@@ -38,7 +41,7 @@ export function ProjectArticle({
         ) : null}
         <h1>{title}</h1>
         {summary ? <p className="lede">{summary}</p> : null}
-        {meta ? <p className="folio-detail-meta">{meta}</p> : null}
+        {details ? <p className="folio-detail-meta">{details}</p> : null}
       </header>
       <PhotoViewer photos={photos} />
       {story ? (

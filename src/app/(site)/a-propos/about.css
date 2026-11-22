@@ -489,3 +489,9 @@
   padding: 1.5rem;
   background: none;
 }
+
+@media (max-width: 640px) {
+  .about .about-vision {
+    padding-top: 2.5rem;
+  }
+}

@@ -1071,3 +1071,20 @@
 #portfolio-titre {
   scroll-margin-top: 6rem;
 }
+
+.folio-detail .folio-detail-head {
+  padding-top: clamp(6rem, 7.4vw, 7rem);
+  padding-bottom: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .folio .folio-hero,
+  .folio .folio-hero-copy {
+    min-height: 0;
+  }
+
+  .folio .folio-hero-copy {
+    padding-top: clamp(10rem, 43vw, 13rem);
+    padding-bottom: 1.75rem;
+  }
+}

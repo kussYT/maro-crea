@@ -457,3 +457,8 @@
     transition: none;
   }
 }
+
+.contact .contact-hero-copy {
+  padding-top: clamp(6.4rem, 9vw, 8.4rem);
+  padding-bottom: clamp(1.9rem, 4vw, 3rem);
+}

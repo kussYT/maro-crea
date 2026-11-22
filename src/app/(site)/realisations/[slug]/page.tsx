@@ -148,7 +148,7 @@ export default async function ProjectPage({ params, searchParams }: Args) {
       title={project.title}
       summary={project.summary?.trim() || null}
       story={story}
-      meta={[formats.join(' · '), meta].filter(Boolean).join(' · ') || null}
+      meta={[formats.filter((format) => format !== 'Photo').join(' · '), meta].filter(Boolean).join(' · ') || null}
       photos={photos}
       contactHref={contactPath(audience, offerings[0] ?? null)}
     />

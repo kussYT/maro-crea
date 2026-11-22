@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type RefObject } from 'react'
+import { useEffect, useId, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 
 import { RevealedImage } from '@/components/RevealedImage'
@@ -85,8 +85,10 @@ export function PhotoViewer({ photos }: { photos: ViewerPhoto[] }) {
     })
   }
 
-  function show(index: number, target: HTMLElement) {
-    opener.current = target
+  function show(index: number, event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    opener.current = event.currentTarget
     origin.current = null
     setOpen(index)
   }
@@ -96,22 +98,23 @@ export function PhotoViewer({ photos }: { photos: ViewerPhoto[] }) {
   return (
     <>
       <div className="folio-detail-cover">
-        <button type="button" className="folio-shot" aria-label="Agrandir la photographie" onClick={(event) => show(0, event.currentTarget)}>
+        <a href={hero.image.src} className="folio-shot" aria-label="Agrandir la photographie" aria-haspopup="dialog" onClick={(event) => show(0, event)}>
           <span className="folio-photo">
             <RevealedImage image={hero.image} priority sizes="(min-width: 900px) 82rem, 100vw" />
           </span>
-        </button>
+        </a>
       </div>
       {rest.length > 0 ? (
         <div className="folio-mosaic">
           <FolioMasonry>
             {rest.map((photo, index) => (
               <li key={photo.id}>
-                <button
-                  type="button"
+                <a
+                  href={photo.image.src}
                   className="folio-shot"
+                  aria-haspopup="dialog"
                   aria-label={photo.caption ? `Agrandir : ${photo.caption}` : 'Agrandir la photographie'}
-                  onClick={(event) => show(index + 1, event.currentTarget)}
+                  onClick={(event) => show(index + 1, event)}
                 >
                   <span className="folio-photo">
                     <RevealedImage
@@ -121,7 +124,7 @@ export function PhotoViewer({ photos }: { photos: ViewerPhoto[] }) {
                     />
                   </span>
                   {photo.caption ? <span className="folio-shot-caption">{photo.caption}</span> : null}
-                </button>
+                </a>
               </li>
             ))}
           </FolioMasonry>
