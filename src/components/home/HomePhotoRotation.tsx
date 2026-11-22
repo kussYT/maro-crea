@@ -8,7 +8,6 @@ const slideDuration = 6000
 
 export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const ready = useRef(new Set<number>([0]))
 
@@ -25,7 +24,7 @@ export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
   }, [])
 
   useEffect(() => {
-    if (paused || reducedMotion || slides.length < 2) return
+    if (reducedMotion || slides.length < 2) return
 
     const timer = window.setInterval(() => {
       if (document.hidden) return
@@ -39,7 +38,7 @@ export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
     }, slideDuration)
 
     return () => window.clearInterval(timer)
-  }, [paused, reducedMotion, slides.length])
+  }, [reducedMotion, slides.length])
 
   if (slides.length === 0) return null
 
@@ -63,15 +62,6 @@ export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
           onLoad={() => ready.current.add(index)}
         />
       ) : null)}
-      {slides.length > 1 && !reducedMotion ? (
-        <button
-          className="hero-rotation-toggle"
-          type="button"
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? 'Reprendre le diaporama' : 'Pause'}
-        </button>
-      ) : null}
     </div>
   )
 }
