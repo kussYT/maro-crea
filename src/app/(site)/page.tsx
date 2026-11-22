@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   const home = await loadHomeContent()
   return {
-    title: home.seoTitle || 'Accueil',
+    title: home.seoTitle || { absolute: 'Maro Créa | Photographie, vidéo et création de contenu' },
     description: home.seoDescription || home.intro || 'Photographie, vidéo et création de contenu.',
   }
 }

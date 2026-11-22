@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+
+import { HomeArrow } from './HomeArrow'
 import { useState } from 'react'
 
 import { RevealedImage } from '@/components/RevealedImage'
@@ -39,14 +41,9 @@ export function HomeGallery({
     <section className="realisations" id="realisations" aria-labelledby="realisations-titre">
       <div className="realisations-head">
         <div className="realisations-title">
-          <p className="kicker">Mes réalisations</p>
-          <h2 id="realisations-titre">Des histoires en images</h2>
+          <h2 id="realisations-titre">Réalisations</h2>
         </div>
         <p className="realisations-intro">{intro}</p>
-        <Link className="realisations-approach" href="/a-propos">
-          Découvrir mon approche
-          <span aria-hidden="true">→</span>
-        </Link>
       </div>
       {filters.length > 0 ? (
         <div className="filters" role="group" aria-label="Filtrer les réalisations">
@@ -73,7 +70,7 @@ export function HomeGallery({
           {visible.map((item) => {
             const kicker = kickerOf(item)
             return (
-              <Link key={item.id} className="mosaic-item" href={item.href} aria-label={item.label}>
+              <Link key={item.id} className="mosaic-item" href={item.href} aria-label={item.title ? `Ouvrir la galerie : ${item.label}` : item.label}>
                 {item.image ? (
                   <RevealedImage image={item.image} sizes="(min-width: 981px) 32vw, (min-width: 641px) 48vw, 100vw" />
                 ) : (
@@ -84,13 +81,9 @@ export function HomeGallery({
                   <span className="mosaic-copy">
                     {kicker ? <span className="mosaic-kicker">{kicker}</span> : null}
                     {item.title ? <span className="mosaic-title">{item.title}</span> : null}
+                    {item.title ? <span className="mosaic-open">Ouvrir la galerie</span> : null}
                   </span>
-                  <span className="mosaic-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </span>
+                  <HomeArrow plain />
                 </span>
               </Link>
             )
@@ -102,7 +95,6 @@ export function HomeGallery({
       <p className="realisations-more">
         <Link href="/realisations">
           Voir plus de réalisations
-          <span aria-hidden="true">→</span>
         </Link>
       </p>
     </section>

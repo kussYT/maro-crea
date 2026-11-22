@@ -198,7 +198,6 @@ export function HomeTrust({
           <p>{contactText}</p>
           <Link className="studio-cta" href="/contact">
             Discutons de votre projet
-            <Arrow direction="right" />
           </Link>
         </div>
         {contactImage ? (

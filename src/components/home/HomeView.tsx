@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { HomeArrow } from './HomeArrow'
+
 import { RevealedImage } from '@/components/RevealedImage'
 import type { CoordinatesContent } from '@/lib/content/public'
 import type { HomeAudienceCard, HomeViewModel } from '@/lib/home/compose'
@@ -15,12 +17,12 @@ function AudienceCard({ card }: { card: HomeAudienceCard }) {
         <RevealedImage image={card.image.image} sizes="(min-width: 981px) 24vw, (min-width: 641px) 46vw, 100vw" />
       ) : null}
       <div className="audience-copy">
-        <p className="kicker">{card.kicker}</p>
-        <h2>{card.title}</h2>
+        <h2>{card.kicker}</h2>
+        {card.title !== card.kicker ? <p className="audience-tagline">{card.title}</p> : null}
         <p>{card.text}</p>
         <Link className="audience-link" href={card.href}>
           {card.action}
-          <span aria-hidden="true">→</span>
+          <HomeArrow />
         </Link>
       </div>
     </article>
