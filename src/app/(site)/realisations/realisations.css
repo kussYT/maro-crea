@@ -1080,6 +1080,7 @@
 @media (max-width: 700px) {
   .folio .folio-hero,
   .folio .folio-hero-copy {
+    height: auto;
     min-height: 0;
   }
 
