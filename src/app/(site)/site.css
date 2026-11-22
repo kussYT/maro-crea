@@ -331,10 +331,16 @@ a {
   font-weight: 400;
 }
 
-.path-card:hover,
 .path-card:focus-visible {
   background: var(--ink);
   color: var(--ivory);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .path-card:hover {
+    background: var(--ink);
+    color: var(--ivory);
+  }
 }
 
 .slot {
@@ -636,12 +642,14 @@ a {
     background: transparent;
   }
 
-  .site-header .site-nav .nav-cta:hover {
-    text-decoration: underline;
-  }
-
   .site-header.is-desktop-hidden:not(:has(:focus-visible)) {
     transform: translateY(-100%);
+  }
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .site-header .site-nav .nav-cta:hover {
+    text-decoration: underline;
   }
 }
 
@@ -772,4 +780,16 @@ a {
   letter-spacing: 0.15em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+@media (hover: none) {
+  .hero-actions a:active,
+  .audience-link:active,
+  .life-card:active,
+  .pro-card:active,
+  .folio-universe:active,
+  .folio-card:active,
+  .about-card:active {
+    opacity: 0.82;
+  }
 }

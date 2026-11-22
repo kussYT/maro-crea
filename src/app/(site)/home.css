@@ -1326,7 +1326,7 @@
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .mosaic-item .reveal img,
   .audience-card .reveal img {
     transition: transform 480ms ease, opacity 320ms ease;
@@ -1401,13 +1401,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy {
-    animation: hero-in 680ms ease both;
-  }
-
   .audience-card,
   .realisations-head {
     animation: home-rise 560ms ease both;
+  }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-in 680ms ease both;
   }
 }
 
@@ -1523,8 +1525,10 @@
   font-weight: 650;
 }
 
-.home .hero .pill.is-solid:hover {
-  background: #e0e6d6;
+@media (hover: hover) and (pointer: fine) {
+  .home .hero .pill.is-solid:hover {
+    background: #e0e6d6;
+  }
 }
 
 .home .hero .pill.is-secondary {
@@ -1535,9 +1539,11 @@
   text-underline-offset: 0.28em;
 }
 
-.home .hero .pill.is-secondary:hover {
-  background: transparent;
-  color: #d2dfc7;
+@media (hover: hover) and (pointer: fine) {
+  .home .hero .pill.is-secondary:hover {
+    background: transparent;
+    color: #d2dfc7;
+  }
 }
 
 .home .hero .pill:focus-visible,

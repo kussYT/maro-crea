@@ -236,8 +236,7 @@ export function ProfessionnelsView({
           </p>
           <h2>Un regard créatif et engagé.</h2>
           <p>
-            Plus qu’une simple prestation, je vous accompagne dans la création de contenus qui ont du sens et qui
-            reflètent réellement votre activité.
+            Je crée des images qui reflètent votre activité et les personnes qui la font vivre.
           </p>
           <ul>
             {points.map((point) => (

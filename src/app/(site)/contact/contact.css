@@ -465,6 +465,6 @@
 
 @media (max-width: 640px) {
   .contact .contact-close {
-    padding-block: 2.65rem;
+    display: none;
   }
 }

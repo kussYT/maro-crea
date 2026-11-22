@@ -5,7 +5,7 @@ import { RevealedImage } from '@/components/RevealedImage'
 import { PortfolioFilters, ProjectGrid } from '@/components/realisations/Portfolio'
 import { loadPortfolio } from '@/lib/content/public'
 import { demoFolders, universePictures } from '@/lib/galleries/demo'
-import { lifeOfferings, proOfferings } from '@/lib/galleries/offers'
+import { contactPath, lifeOfferings, proOfferings } from '@/lib/galleries/offers'
 import { isHomeDemoEnabled } from '@/lib/home/demo'
 import {
   isPortfolioAudience,
@@ -162,21 +162,28 @@ export default async function RealisationsPage({ searchParams }: Args) {
             returnToken={token}
           />
         ) : (
-          <p className="folio-empty">Les réalisations publiées apparaîtront ici.</p>
+          <div className="folio-empty">
+            <p>Aucune galerie publiée pour cette sélection.</p>
+            <Link className="offer-contact" href={contactPath(categorie, prestation)}>
+              Parler de votre projet
+            </Link>
+          </div>
         )}
         {examples.length > 0 ? (
           <p className="folio-provisional">Photographies provisoires utilisées pour présenter le fonctionnement du portfolio.</p>
         ) : null}
       </section>
 
-      <section className="folio-close is-inset">
-        <h2>Votre histoire mérite aussi d’être racontée.</h2>
-        <p>Vous avez un projet en tête ? Parlons-en et imaginons ensemble des images qui vous ressemblent.</p>
-        <Link className="folio-button" href="/contact">
-          Parler de mon projet
-          <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+      {portfolio.projects.length > 0 || examples.length > 0 ? (
+        <section className="folio-close is-inset">
+          <h2>Votre histoire mérite aussi d’être racontée.</h2>
+          <p>Vous avez un projet en tête ? Parlons-en et imaginons ensemble des images qui vous ressemblent.</p>
+          <Link className="folio-button" href="/contact">
+            Parler de mon projet
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      ) : null}
     </article>
   )
 }
