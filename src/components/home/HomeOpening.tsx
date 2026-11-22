@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { RevealedImage } from '@/components/RevealedImage'
 import type { HomeOpeningVisual, HomeTitle } from '@/lib/home/compose'
 
+import { HomePhotoRotation } from './HomePhotoRotation'
+
 function Title({ title }: { title: HomeTitle }) {
   if (title.plain) return <h1 className="hero-title">{title.plain}</h1>
   return (
@@ -16,12 +18,10 @@ function Title({ title }: { title: HomeTitle }) {
 function Photo({
   visual,
   variant,
-  priority = false,
   sizes,
 }: {
   visual: HomeOpeningVisual
-  variant: 'family' | 'couple' | 'pro'
-  priority?: boolean
+  variant: 'family' | 'pro'
   sizes: string
 }) {
   if (!visual.image) {
@@ -30,7 +30,7 @@ function Photo({
 
   return (
     <div className={`hero-photo is-${variant}${visual.illustrative ? '' : ' is-original'}`}>
-      <RevealedImage image={visual.image} priority={priority} sizes={sizes} />
+      <RevealedImage image={visual.image} sizes={sizes} />
     </div>
   )
 }
@@ -39,13 +39,13 @@ export function HomeOpening({
   title,
   intro,
   family,
-  couple,
+  slides,
   pro,
 }: {
   title: HomeTitle
   intro: string
   family: HomeOpeningVisual
-  couple: HomeOpeningVisual
+  slides: HomeOpeningVisual[]
   pro: HomeOpeningVisual
 }) {
   return (
@@ -65,7 +65,7 @@ export function HomeOpening({
       </div>
       <div className="hero-photos">
         <Photo visual={family} variant="family" sizes="(min-width: 701px) 31vw, 1px" />
-        <Photo visual={couple} variant="couple" priority sizes="(min-width: 701px) 39vw, 100vw" />
+        <HomePhotoRotation slides={slides} />
         <Photo visual={pro} variant="pro" sizes="(min-width: 701px) 31vw, 1px" />
       </div>
     </section>
