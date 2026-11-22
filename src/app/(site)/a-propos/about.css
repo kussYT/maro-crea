@@ -489,3 +489,20 @@
   padding: 1.5rem;
   background: none;
 }
+
+@media (max-width: 640px) {
+  .about .about-vision {
+    padding-top: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .about .about-note {
+    padding-block: 2.5rem;
+  }
+
+  .about .about-work,
+  .about .about-close {
+    padding-bottom: 2.75rem;
+  }
+}

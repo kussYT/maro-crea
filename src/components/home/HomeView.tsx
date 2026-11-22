@@ -32,7 +32,7 @@ function AudienceCard({ card }: { card: HomeAudienceCard }) {
 export function HomeView({ view, coordinates }: { view: HomeViewModel; coordinates: CoordinatesContent }) {
   return (
     <article className="home">
-      <HomeOpening title={view.title} intro={view.intro} family={view.family} couple={view.couple} pro={view.pro} />
+      <HomeOpening title={view.title} intro={view.intro} family={view.family} slides={view.openingSlides} pro={view.pro} />
 
       <section className="audiences" aria-label="Les deux parcours">
         <AudienceCard card={view.particuliers} />

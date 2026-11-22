@@ -82,14 +82,18 @@ export default async function RealisationsPage({ searchParams }: Args) {
           return (
             <Link
               key={universe.id}
-              className={active ? 'folio-universe is-on' : 'folio-universe'}
+              className={`folio-universe${active ? ' is-on' : ''}${image ? '' : ' is-text-only'}`}
               href={`${portfolioHref({ categorie: universe.id, tri })}#portfolio-titre`}
               aria-current={active ? 'true' : undefined}
             >
-              <span className="folio-photo">
-                {image ? <RevealedImage image={image} priority sizes="(min-width: 800px) 46vw, 100vw" /> : null}
-              </span>
-              <span className="folio-universe-shade" aria-hidden="true" />
+              {image ? (
+                <>
+                  <span className="folio-photo">
+                    <RevealedImage image={image} priority sizes="(min-width: 800px) 46vw, 100vw" />
+                  </span>
+                  <span className="folio-universe-shade" aria-hidden="true" />
+                </>
+              ) : null}
               <span className="folio-universe-copy">
                 <span className="folio-universe-title">{universe.title}</span>
                 <span className="folio-universe-text">{universe.text}</span>

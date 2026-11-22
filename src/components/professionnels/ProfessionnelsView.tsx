@@ -157,10 +157,7 @@ export function ProfessionnelsView({
         ) : null}
         {hero ? <div className="pro-hero-shade" aria-hidden="true" /> : null}
         <div className="pro-hero-copy">
-          <p className="pro-kicker">
-            Professionnels
-            <span aria-hidden="true" />
-          </p>
+          <p className="audience-hero-label">Professionnels</p>
           <h1>
             Des images qui
             <span>

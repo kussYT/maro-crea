@@ -876,11 +876,11 @@ export interface Home {
   promise?: string | null;
   intro?: string | null;
   /**
-   * Visuel du parcours particuliers, et repli de l’autre parcours. Absent tant qu’une photo autorisée n’est pas choisie.
+   * Photo principale de l’accueil. Préférer un cadrage vertical lisible sur téléphone.
    */
   heroImage?: (number | null) | Media;
   /**
-   * Facultatif. Visuel du parcours professionnels. S’il est vide, le premier visuel est conservé pour les deux univers.
+   * Facultatif. Visuel associé au parcours professionnels.
    */
   heroSecondary?: (number | null) | Media;
   particuliersTitle?: string | null;

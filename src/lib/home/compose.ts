@@ -51,7 +51,7 @@ export type HomeViewModel = {
   title: HomeTitle
   intro: string
   family: HomeOpeningVisual
-  couple: HomeOpeningVisual
+  openingSlides: HomeOpeningVisual[]
   pro: HomeOpeningVisual
   particuliers: HomeAudienceCard
   professionnels: HomeAudienceCard
@@ -81,10 +81,6 @@ function visual(image: PublicImage | null, demo: PublicImage, demoEnabled: boole
   if (image) return { image, illustrative: false }
   if (demoEnabled) return { image: demo, illustrative: true }
   return { image: null, illustrative: false }
-}
-
-function shift(image: PublicImage, focalX: number, focalY: number): PublicImage {
-  return { ...image, focalX, focalY }
 }
 
 function galleryItem(project: PublicProjectCard): HomeGalleryItem {
@@ -125,9 +121,17 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
   const covers = projects.flatMap((project) => project.cover ? [project.cover] : [])
   const hero = cms.hero ?? covers[0] ?? null
   const alternatives = covers.filter((cover) => cover.src !== hero?.src)
-  const family = visual(hero, demoHero.family, demoEnabled)
-  const couple = visual(alternatives[0] ?? (hero ? shift(hero, 32, 46) : null), demoHero.couple, demoEnabled)
+  const family = visual(alternatives[0] ?? null, demoHero.family, demoEnabled)
   const pro = visual(cms.heroSecondary ?? alternatives[1] ?? null, demoHero.pro, demoEnabled)
+  const opening = visual(hero, demoHero.couple, demoEnabled)
+  const sideSources = new Set([family.image?.src, pro.image?.src])
+  const slideImages = [
+    ...alternatives.filter((cover) => !sideSources.has(cover.src)),
+    ...alternatives.filter((cover) => sideSources.has(cover.src)),
+  ]
+  const openingSlides = opening.image
+    ? [opening, ...slideImages.slice(0, 2).map((image) => ({ image, illustrative: false }))]
+    : []
   const particuliersCopy = cardCopy(
     cms.particuliersTitle,
     'Particuliers',
@@ -148,7 +152,7 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
     title: titleFrom(cms.promise),
     intro: cms.intro?.replace(/\s*\n+\s*/g, ' ').trim() || fallbackIntro,
     family,
-    couple,
+    openingSlides,
     pro,
     particuliers: {
       kicker: 'Particuliers',
@@ -156,7 +160,7 @@ export function composeHome(cms: HomeContent, projects: PublicProjectCard[], dem
       text: particuliersCopy.text,
       href: '/particuliers',
       action: 'Découvrir les séances',
-      image: hero ? family : visual(null, demoCards.particuliers, demoEnabled),
+      image: visual(alternatives[0] ?? hero, demoCards.particuliers, demoEnabled),
     },
     professionnels: {
       kicker: 'Professionnels',

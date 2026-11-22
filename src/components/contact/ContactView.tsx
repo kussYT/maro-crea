@@ -129,7 +129,7 @@ export function ContactView({
       <section className="contact-main">
         <div className="contact-aside">
           <p className="contact-kicker">Me contacter</p>
-          <h2>Discutons ensemble de votre projet.</h2>
+          <h2>Votre demande</h2>
           <p>
             {aside ||
               'Que vous soyez un particulier ou un professionnel, n’hésitez pas à me partager votre idée, vos besoins ou vos questions.'}

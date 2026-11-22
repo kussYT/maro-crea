@@ -165,7 +165,7 @@ export function ParticuliersView({
     <article className="life">
       <section className="life-hero">
         <div className="life-hero-copy">
-          <p className="life-kicker">Photographie pour les particuliers</p>
+          <p className="audience-hero-label">Particuliers</p>
           <h1>
             Les instants qui comptent
             <span>méritent de rester.</span>
