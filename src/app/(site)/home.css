@@ -1679,7 +1679,7 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .hero-rotation .hero-slide {
     transition: opacity 800ms ease-in-out;
   }

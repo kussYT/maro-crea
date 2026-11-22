@@ -8,23 +8,23 @@ const slideDuration = 6000
 
 export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
   const [active, setActive] = useState(0)
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const [canRotate, setCanRotate] = useState(false)
   const ready = useRef(new Set<number>([0]))
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    function syncMotion() {
-      setReducedMotion(media.matches)
-      if (media.matches) setActive(0)
+    const media = window.matchMedia('(max-width: 700px) and (prefers-reduced-motion: no-preference)')
+    function syncRotation() {
+      setCanRotate(media.matches)
+      if (!media.matches) setActive(0)
     }
 
-    syncMotion()
-    media.addEventListener('change', syncMotion)
-    return () => media.removeEventListener('change', syncMotion)
+    syncRotation()
+    media.addEventListener('change', syncRotation)
+    return () => media.removeEventListener('change', syncRotation)
   }, [])
 
   useEffect(() => {
-    if (reducedMotion || slides.length < 2) return
+    if (!canRotate || slides.length < 2) return
 
     const timer = window.setInterval(() => {
       if (document.hidden) return
@@ -38,13 +38,13 @@ export function HomePhotoRotation({ slides }: { slides: HomeOpeningVisual[] }) {
     }, slideDuration)
 
     return () => window.clearInterval(timer)
-  }, [reducedMotion, slides.length])
+  }, [canRotate, slides.length])
 
   if (slides.length === 0) return null
 
   return (
     <div className="hero-photo is-couple hero-rotation">
-      {slides.map(({ image, illustrative }, index) => image ? (
+      {(canRotate ? slides : slides.slice(0, 1)).map(({ image, illustrative }, index) => image ? (
         <img
           key={image.src}
           className={`hero-slide${index === active ? ' is-active' : ''}${illustrative ? ' is-illustrative' : ''}`}
